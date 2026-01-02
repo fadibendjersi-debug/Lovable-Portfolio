@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FADI BENDJERSI | Creative Developer</title>
+  <meta name="description" content="Portfolio of FADI BENDJERSI - Creative Developer & Digital Craftsman">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Miltonian&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Tagesschrift&display=swap" rel="stylesheet">
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: hsl(220, 20%, 97%);
+      --foreground: hsl(220, 30%, 10%);
+      --accent: hsl(15, 90%, 60%);
+      --accent-foreground: hsl(0, 0%, 100%);
+      --muted-foreground: hsl(220, 10%, 50%);
+      --border: hsl(220, 15%, 88%);
+    }
+
+    body {
+      font-family: 'Merriweather', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, hsla(15, 90%, 60%, 0.15), transparent);
+      background-color: rgb(237, 236, 236);
+    }
+
+    .decorative-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .decorative-circle-1 {
+      position: absolute;
+      top: 5rem;
+      left: 2.5rem;
+      width: 18rem;
+      height: 18rem;
+      background: hsla(15, 90%, 60%, 0.05);
+      border-radius: 50%;
+      filter: blur(48px);
+    }
+
+    .decorative-circle-2 {
+      position: absolute;
+      bottom: 5rem;
+      right: 2.5rem;
+      width: 24rem;
+      height: 24rem;
+      background: hsla(15, 90%, 60%, 0.1);
+      border-radius: 50%;
+      filter: blur(48px);
+    }
+
+    .container {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .content {
+      text-align: center;
+    }
+
+    .title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--foreground) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+
+    .subtitle {
+      margin-top: 2rem;
+      font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+      color: var(--muted-foreground);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      animation: fadeUp 0.8s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+
+    .divider {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      animation: fadeUp 0.8s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 3rem;
+      background-color: var(--border);
+    }
+
+    .divider-dot {
+      height: 0.5rem;
+      width: 0.5rem;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .cta-wrapper {
+      margin-top: 3rem;
+      animation: fadeUp 0.8s ease-out 0.4s forwards;
+      opacity: 0;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent-foreground);
+      background-color: var(--accent);
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px -10px hsla(15, 90%, 60%, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px -10px hsla(15, 90%, 60%, 0.6);
+    }
+
+    .cta-button svg {
+      transition: transform 0.3s ease;
+    }
+
+    .cta-button:hover svg {
+      transform: translateX(4px);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: hsl(220, 30%, 6%);
+        --foreground: hsl(220, 20%, 97%);
+        --muted-foreground: hsl(220, 10%, 60%);
+        --border: hsl(220, 20%, 18%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="decorative-bg">
+      <div class="decorative-circle-1"></div>
+      <div class="decorative-circle-2"></div>
+    </div>
+
+    <div class="container">
+      <div class="content">
+        <h1 class="title">FADI BENDJERSI</h1>
+        
+        <p class="subtitle">Creative Developer & Digital Craftsman</p>
+        
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-dot"></div>
+          <div class="divider-line"></div>
+        </div>
+        
+        <div class="cta-wrapper">
+          <button class="cta-button">
+            View My Projects
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
